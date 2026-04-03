@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Battle Simulator</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Static Browser Strategy</p>
+          <h1>Auto Battle Simulator</h1>
+        </div>
+        <div class="header-badge">Zero build. Zero backend. Pure HTML, CSS, and JS.</div>
+      </header>
+
+      <main id="app">
+        <section id="menu-screen" class="screen screen--active">
+          <div class="hero panel">
+            <div class="hero-copy">
+              <p class="eyebrow">Single-Player Progression</p>
+              <h2>Raise a squad, tune the shop, and let the battle play itself.</h2>
+              <p class="muted">
+                Build around speed, sustain, crits, and boss counters. Clear 30 stages,
+                earn Legacy Shards, and unlock tiny permanent edges for the next run.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn--primary" data-action="continue-run">Continue Run</button>
+              <button class="btn" data-action="new-run">New Run</button>
+              <button class="btn" data-action="open-meta">Meta Shop</button>
+              <button class="btn btn--danger" data-action="reset-save">Reset Save</button>
+            </div>
+          </div>
+
+          <div class="menu-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>How It Plays</h3>
+                <span class="tag">MVP Loop</span>
+              </div>
+              <ol class="simple-list">
+                <li>Scout the next enemy lineup and tune your squad.</li>
+                <li>Buy recruits, items, levels, or team upgrades with gold.</li>
+                <li>Start the battle and watch the action log unfold.</li>
+                <li>Win rewards, recover from losses, and push to stage 30.</li>
+              </ol>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Run Snapshot</h3>
+                <span class="tag">Auto-Saved</span>
+              </div>
+              <div id="menu-run-summary" class="summary-grid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Legacy Progress</h3>
+                <span class="tag">Permanent</span>
+              </div>
+              <div id="menu-meta-summary" class="summary-grid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Recent Run</h3>
+                <span class="tag">Retire or Clear 30</span>
+              </div>
+              <div id="menu-last-run" class="summary-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="meta-screen" class="screen">
+          <div class="screen-topline">
+            <div>
+              <p class="eyebrow">Permanent Upgrades</p>
+              <h2>Meta Shop</h2>
+            </div>
+            <div class="inline-actions">
+              <div id="meta-currency-badge" class="resource-pill"></div>
+              <button class="btn" data-action="back-to-menu">Back To Menu</button>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>Legacy Summary</h3>
+                <span class="tag">Small Bonuses</span>
+              </div>
+              <div id="meta-summary" class="summary-grid"></div>
+            </section>
+
+            <section class="panel panel--stretch">
+              <div class="panel-head">
+                <h3>Upgrade Tracks</h3>
+                <span class="tag">Spend Shards</span>
+              </div>
+              <div id="meta-upgrades" class="upgrade-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="game-screen" class="screen">
+          <div id="status-bar" class="status-bar"></div>
+
+          <div class="game-grid">
+            <aside class="panel" id="team-panel"></aside>
+            <section class="panel panel--battle" id="battle-panel"></section>
+            <aside class="panel" id="shop-panel"></aside>
+            <section class="panel panel--log" id="log-panel"></section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+    <div id="modal-layer" class="modal-layer hidden" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript">
+        Auto Battle Simulator needs JavaScript enabled to run.
+      </div>
+    </noscript>
+
+    <script src="./js/utils.js"></script>
+    <script src="./js/units.js"></script>
+    <script src="./js/items.js"></script>
+    <script src="./js/enemyGenerator.js"></script>
+    <script src="./js/shop.js"></script>
+    <script src="./js/battle.js"></script>
+    <script src="./js/gameState.js"></script>
+    <script src="./js/save.js"></script>
+    <script src="./js/ui.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
